@@ -208,9 +208,13 @@ const VERSION = '0.1.13';
 const VIRUSTOTAL_URL = '';  // 예: https://www.virustotal.com/gui/file/...
 
 document.querySelectorAll('.js-dl').forEach(a => { a.href = DOWNLOAD_URL; a.setAttribute('download', '미니 플레이어.zip'); });
+document.querySelectorAll('.js-dl').forEach(a => a.addEventListener('click', () => {
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'download-mini-player', title: '미니 플레이어 다운로드', event: true });
+}));
 document.querySelectorAll('.js-ver').forEach(s => s.textContent = '버전 ' + VERSION);
 if (VIRUSTOTAL_URL) document.querySelector('.js-vt').innerHTML =
   ' 바이러스 검사 결과도 <a href="' + VIRUSTOTAL_URL + '" target="_blank" rel="noopener">여기서</a> 볼 수 있어요.';
 </script>
+<script data-goatcounter="https://ppippiroom.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
