@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>삐삐룸 · MP3 감성 미니 플레이어</title>
+<meta name="claude:search" content="삐삐룸의 무료 윈도우용 미니 플레이어 다운로드 페이지입니다. 하늘색 도트 배경에 흰 MP3 모양 플레이어 그림, 기능 소개, 노래 넣는 법, 처음 켤 때 경고창 넘기는 법, 자주 묻는 질문과 다운로드 버튼이 있습니다. 프로그램 소개 랜딩 페이지입니다.">
+<meta name="description" content="유튜브 노래를 바탕화면에 위젯처럼. 윈도우 PC용 무료 미니 플레이어.">
+<meta property="og:title" content="MP3 감성 미니 플레이어 · 삐삐룸">
+<meta property="og:description" content="유튜브 링크만 넣으면 바탕화면에서 바로 재생. 무료, 설치 없이 실행.">
+<meta property="og:image" content="https://ppippiroom.github.io/img/player.png">
+<meta property="og:url" content="https://ppippiroom.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📟</text></svg>">
+<style>
+@font-face{font-family:N;src:url(fonts/noto-sans-kr-korean-500-normal.woff2) format('woff2'),url(fonts/noto-sans-kr-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:N;src:url(fonts/noto-sans-kr-korean-700-normal.woff2) format('woff2'),url(fonts/noto-sans-kr-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:N;src:url(fonts/noto-sans-kr-korean-900-normal.woff2) format('woff2'),url(fonts/noto-sans-kr-latin-900-normal.woff2) format('woff2');font-weight:900}
+:root{--sky:#DCEBFA;--dot:#CAE4F7;--ink:#17325E;--blue:#1E5BB8;--mid:#3A86D1;--soft:#5b6b85;--white:#fff;--butter:#FFE27A;--pink:#FF8FB8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:N,system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.65;word-break:keep-all;
+  background:var(--sky) radial-gradient(var(--dot) 3px,transparent 3.5px) 0 0/28px 28px}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-weight:900;font-size:20px;color:var(--blue);text-decoration:none;letter-spacing:-.02em}
+.logo span{display:inline-block;background:var(--white);border:2.5px solid var(--blue);border-radius:10px;padding:0 8px;margin-right:6px}
+header nav a{font-weight:700;font-size:15px;text-decoration:none;margin-left:18px}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:24px 0 56px}
+.hero h1{font-weight:900;font-size:clamp(34px,5.4vw,54px);line-height:1.2;margin:0 0 14px;letter-spacing:-.03em;color:var(--blue)}
+.hero .lead{font-size:clamp(17px,2.2vw,20px);font-weight:700;color:var(--mid);margin:0 0 6px}
+.hero p.desc{font-size:17px;color:var(--soft);margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chips li{background:var(--white);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;color:var(--blue)}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:var(--white);text-decoration:none;font-weight:900;font-size:20px;
+  padding:18px 30px;border-radius:20px;box-shadow:0 6px 0 #123d80;transition:transform .12s ease,box-shadow .12s ease}
+.dl:hover{transform:translateY(2px);box-shadow:0 4px 0 #123d80}
+.dl:active{transform:translateY(6px);box-shadow:0 0 0 #123d80}
+.dl:focus-visible,a:focus-visible{outline:3px solid var(--butter);outline-offset:4px}
+.dl svg{width:22px;height:22px}
+.meta{font-size:14px;color:var(--soft);margin:14px 0 0}
+.art{position:relative;display:grid;place-items:center;min-height:420px}
+.art::before{content:"";position:absolute;width:115%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(58,134,209,.42),rgba(58,134,209,.22) 45%,rgba(58,134,209,.07) 72%,transparent)}
+.art img{position:relative;width:min(330px,80%);filter:drop-shadow(0 22px 26px rgba(20,50,100,.32))}
+
+/* 섹션 공통 */
+section{padding:56px 0}
+h2{font-weight:900;font-size:clamp(26px,3.6vw,34px);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--soft);margin:0 0 30px;font-size:17px}
+.panel{background:var(--white);border-radius:28px;padding:34px}
+
+/* 기능 */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat div{background:var(--white);border-radius:22px;padding:22px 20px}
+.feat .ic{width:46px;height:46px;border-radius:14px;background:var(--sky);display:grid;place-items:center;margin-bottom:12px}
+.feat .ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-weight:900;font-size:18px;margin-bottom:2px}
+.feat span{color:var(--soft);font-size:15px}
+
+/* 노래 넣는 법 */
+.steps{display:grid;grid-template-columns:1fr 260px;gap:30px;align-items:center}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:2px dashed var(--sky)}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.steps b{display:block;font-size:19px;font-weight:900}
+.steps span{color:var(--soft);font-size:15px}
+.steps img{width:100%;border-radius:18px}
+
+/* 처음 켤 때 */
+.warn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.win{background:#0b5cad;color:#fff;border-radius:14px;padding:22px 22px 18px;font-size:14px;position:relative;min-height:210px}
+.win h3{margin:0 0 10px;font-size:20px;font-weight:700}
+.win p{margin:0;opacity:.9}
+.win .lnk{display:inline-block;margin-top:14px;text-decoration:underline;font-weight:700}
+.win .btns{position:absolute;right:18px;bottom:16px;display:flex;gap:8px}
+.win .btns i{font-style:normal;border:2px solid #fff;padding:4px 16px;border-radius:4px;font-weight:700}
+.mark{outline:4px solid var(--butter);outline-offset:4px;border-radius:6px}
+.win .n{position:absolute;top:-14px;left:-14px;width:38px;height:38px;border-radius:50%;background:var(--butter);color:var(--ink);font-weight:900;display:grid;place-items:center;font-size:18px}
+.note{margin:16px 0 0;color:var(--soft);font-size:15px}
+
+/* 자주 묻는 질문 */
+details{background:var(--white);border-radius:18px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:900;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--blue);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+
+.end{text-align:center;padding:64px 0 40px}
+.end h2{margin-bottom:22px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 40px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:8px}
+  .chips{justify-content:center}
+  .art{min-height:340px;order:-1}
+  .feat{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .steps img{max-width:260px;margin:0 auto;display:block}
+  .warn{grid-template-columns:1fr}
+  header nav{display:none}
+  .panel{padding:24px}
+}
+@media (max-width:420px){.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><span>📟</span>삐삐룸</a>
+  <nav><a href="#how">사용법</a><a href="#first">처음 켤 때</a><a href="#faq">궁금한 점</a></nav>
+</header>
+
+<main>
+<section class="hero" style="padding-top:24px">
+  <div>
+    <p class="lead">유튜브 노래를 바탕화면에 위젯처럼</p>
+    <h1>MP3 감성<br>미니 플레이어</h1>
+    <p class="desc">링크만 넣으면 작은 MP3가 바탕화면에서 노래를 틀어줘요. 다른 창을 써도 늘 위에 떠 있어서 작업하면서 뮤비 보기 딱 좋아요.</p>
+    <ul class="chips"><li>무료</li><li>설치 없이 실행</li><li>윈도우 PC용</li></ul>
+    <a class="dl js-dl" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      무료로 받기
+    </a>
+    <p class="meta"><span class="js-ver">버전 0.1.13</span> · 윈도우 10 / 11 · 약 75MB</p>
+  </div>
+  <div class="art"><img src="img/player.png" alt="흰색 MP3 모양의 미니 플레이어. 위쪽 화면에 유튜브 영상이 나오고 아래에 둥근 휠 버튼이 있어요."></div>
+</section>
+
+<section id="feat">
+  <h2>이런 게 돼요</h2>
+  <p class="sub">작아도 필요한 건 다 들어 있어요.</p>
+  <div class="feat">
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h8M19 14v6M16 17h6"/></svg></span><b>재생목록 통째로</b><span>플리 링크 하나면 전부 들어가요</span></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><b>한 곡 반복</b><span>꽂힌 노래는 계속 듣기</span></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V8"/></svg></span><b>늘 위에 떠 있기</b><span>싫으면 오른쪽 클릭으로 끌 수 있어요</span></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><b>크기 조절</b><span>가장자리를 끌거나 Ctrl + 마우스 휠</span></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/></svg></span><b>몸체 색 바꾸기</b><span>화이트, 실버, 원하는 색으로</span></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><b>껐다 켜도 그대로</b><span>넣은 노래 목록이 저장돼요</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="panel">
+    <h2>노래 넣는 법</h2>
+    <p class="sub">세 번만 누르면 끝이에요.</p>
+    <div class="steps">
+      <ol>
+        <li><div><b>휠 맨 위 ≡ 누르기</b><span>옆에 메뉴가 열려요</span></div></li>
+        <li><div><b>'추가'에 유튜브 주소 붙여넣기</b><span>유튜브에서 공유 → 링크 복사한 주소면 돼요</span></div></li>
+        <li><div><b>'추가하기' 누르면 끝</b><span>바로 노래가 나와요</span></div></li>
+      </ol>
+      <img src="img/menu.png" alt="플레이어 옆에 열린 메뉴. 목록, 추가, 색 탭이 있어요.">
+    </div>
+  </div>
+</section>
+
+<section id="first">
+  <h2>처음 켤 때 파란 창이 뜨면</h2>
+  <p class="sub">개인이 만든 프로그램이라 윈도우가 한 번 확인하는 거예요. 두 번만 누르면 다음부터는 안 떠요.</p>
+  <div class="warn">
+    <div class="win"><span class="n">1</span>
+      <h3>Windows의 PC 보호</h3>
+      <p>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</p>
+      <span class="lnk mark">추가 정보</span>
+      <div class="btns"><i>실행 안 함</i></div>
+    </div>
+    <div class="win"><span class="n">2</span>
+      <h3>Windows의 PC 보호</h3>
+      <p>앱: 미니 플레이어.exe<br>게시자: 알 수 없는 게시자</p>
+      <div class="btns"><i class="mark">실행</i><i>실행 안 함</i></div>
+    </div>
+  </div>
+  <p class="note">받은 zip은 꼭 압축을 푼 다음 exe를 더블클릭해 주세요.</p>
+</section>
+
+<section id="faq">
+  <h2>궁금한 점</h2>
+  <p class="sub">자주 물어보는 것만 모았어요.</p>
+  <details><summary>맥에서도 되나요?</summary><p>아직은 윈도우 PC에서만 돼요. 맥 버전은 준비되면 인스타에 먼저 알려드릴게요.</p></details>
+  <details><summary>설치해야 하나요?</summary><p>아니요. 압축 풀고 exe를 더블클릭하면 바로 켜져요. 지우고 싶으면 파일만 삭제하면 돼요.</p></details>
+  <details><summary>안전한 파일인가요?</summary><p>삐삐룸이 직접 만든 프로그램이고, 유튜브 영상을 틀어주는 것 말고는 아무것도 하지 않아요.<span class="js-vt"></span></p></details>
+  <details><summary>광고가 나와요</summary><p>유튜브 영상을 그대로 틀어주는 거라 유튜브 광고가 나올 수 있어요. 플레이어가 넣는 광고는 없어요.</p></details>
+  <details><summary>자막이 안 보여요</summary><p>화면이 작아서 자막은 자동으로 꺼지게 만들었어요.</p></details>
+</section>
+
+<section class="end">
+  <h2>바탕화면에 하나 띄워볼까요?</h2>
+  <a class="dl js-dl" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    무료로 받기
+  </a>
+</section>
+</main>
+
+<footer>만든 곳 · 인스타그램 <a href="https://instagram.com/ppippi.room">@ppippi.room</a></footer>
+</div>
+
+<script>
+/* 여기만 바꾸면 돼요: 다운로드 주소, 버전, 바이러스 검사 결과 주소 */
+const DOWNLOAD_URL = 'https://github.com/ppippiroom/ppippiroom.github.io/releases/latest/download/mini-player.zip';
+const VERSION = '0.1.13';
+const VIRUSTOTAL_URL = '';  // 예: https://www.virustotal.com/gui/file/...
+
+document.querySelectorAll('.js-dl').forEach(a => a.href = DOWNLOAD_URL);
+document.querySelectorAll('.js-ver').forEach(s => s.textContent = '버전 ' + VERSION);
+if (VIRUSTOTAL_URL) document.querySelector('.js-vt').innerHTML =
+  ' 바이러스 검사 결과도 <a href="' + VIRUSTOTAL_URL + '" target="_blank" rel="noopener">여기서</a> 볼 수 있어요.';
+</script>
+</body>
+</html>
